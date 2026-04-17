@@ -70,7 +70,7 @@ const Board: React.FC = () => {
     ctx.fillStyle = '#8b7355';
     starPoints.forEach(point => {
       ctx.beginPath();
-      ctx.arc(point.x * cellSize, point.y * cellSize, cellSize / 6, 0, Math.PI * 2);
+      ctx.arc((point.x + 0.5) * cellSize, (point.y + 0.5) * cellSize, cellSize / 6, 0, Math.PI * 2);
       ctx.fill();
     });
 
@@ -92,8 +92,8 @@ const Board: React.FC = () => {
 
   // 绘制棋子
   const drawPiece = (ctx: CanvasRenderingContext2D, x: number, y: number, player: Player) => {
-    const centerX = x * cellSize;
-    const centerY = y * cellSize;
+    const centerX = (x + 0.5) * cellSize;
+    const centerY = (y + 0.5) * cellSize;
     const radius = cellSize * 0.4;
 
     // 绘制棋子主体
@@ -127,10 +127,10 @@ const Board: React.FC = () => {
     if (positions.length < 2) return;
 
     ctx.beginPath();
-    ctx.moveTo(positions[0].x * cellSize, positions[0].y * cellSize);
+    ctx.moveTo((positions[0].x + 0.5) * cellSize, (positions[0].y + 0.5) * cellSize);
     
     for (let i = 1; i < positions.length; i++) {
-      ctx.lineTo(positions[i].x * cellSize, positions[i].y * cellSize);
+      ctx.lineTo((positions[i].x + 0.5) * cellSize, (positions[i].y + 0.5) * cellSize);
     }
     
     ctx.strokeStyle = '#ff0000';
